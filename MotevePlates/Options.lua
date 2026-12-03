@@ -50,6 +50,7 @@ local definitions={
     {"showLevel","Szint és elit jelzés"},{"dimOthers","Nem célzott ellenfelek halványítása"},
     {"showDotPrediction","DoT-sebzés előrejelzése"},{"showQuest","Küldetésmobok kiemelése"},
     {"showComboPoints","Kombópontok a célponton"},{"stackPlates","Névtáblák egymás fölé rendezése"},
+    {"classColors","Ellenséges játékosok class színben"},
 }
 for i,definition in ipairs(definitions) do
     local key,label=definition[1],definition[2]
@@ -59,6 +60,7 @@ for i,definition in ipairs(definitions) do
     if key=="showQuest" then cb:SetPoint("TOPLEFT",320,-734)
     elseif key=="showComboPoints" then cb:SetPoint("TOPLEFT",320,-764)
     elseif key=="stackPlates" then cb:SetPoint("TOPLEFT",20,-826)
+    elseif key=="classColors" then cb:SetPoint("TOPLEFT",320,-826)
     else cb:SetPoint("TOPLEFT",20+((i-1)%2)*300,-268-math.floor((i-1)/2)*30) end
     local stock=cb.Text or cb.text;if stock and stock.SetText then stock:SetText("") end
     local t=ns.Font(cb,12,false);t:SetPoint("LEFT",cb,"RIGHT",3,0);t:SetWidth(260);t:SetText(label);t:SetJustifyH("LEFT")

@@ -348,6 +348,8 @@ function ns.UpdatePlate(f,auras)
     local state,percent,baseState=ns.ReadThreat(unit)
     f.threatState=state
     local color=ns.db.colorThreat and state.color or baseState.color
+    -- Enemy players get their class color; ns.ClassColor is nil for mobs, which keep the threat/reaction color.
+    if ns.db.classColors then color=ns.ClassColor(unit) or color end
     f.health:SetStatusBarColor(color[1],color[2],color[3])
     local visible=state.key~="neutral" and state.key~="tapped"
     f.threatText:SetText(ns.ThreatLabel(state,ns.GetRole()))

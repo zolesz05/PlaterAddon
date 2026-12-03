@@ -157,6 +157,8 @@ A 0.2.14-es verzióban sűrű ellenséges csoportban a névtáblák nem csúszna
 
 A 0.2.15-ös verzióban a saját debuff ikonok stackszáma (például a Sunder Armor „4”-e) a Blizzard célpontkeretéhez hasonlóan az ikon jobb alsó sarkában, a cooldown rajzolata és visszaszámlálója fölött látszik. Korábban az ikon jobb felső sarkában állt, a cooldown alatt, így a visszaszámláló eltakarta. A szám körvonalas, mérete az ikonmérettel nő (19 px-es ikonnál 10 px). A `/mp` panel előnézetének első ikonja minta-stackszámot mutat. A `tools/test_aura_layout.lua` helyi stubokkal ellenőrzi a natív és a tartalék ikonok stackszámának keretét, helyét és méretét. Élő kliensen még nem teszteltük.
 
+A 0.2.16-os verzióban a megtámadható ellenséges játékosok (például PvP-jelölt ellenfelek) életerősávja a class színüket kapja (mage kék, rogue sárga, priest fehér stb.), így világ-PvP-ben ránézésre látszik a class. A `/mp` panel új **Ellenséges játékosok class színben** kapcsolója új telepítésnél és frissítéskor bekapcsolva indul; kikapcsolva a korábbi reakciószín (piros vagy sárga) áll vissza. A mobok aggro-, lefoglalt és semleges színe nem változik. A színt a kliens `RAID_CLASS_COLORS` táblájából veszi, ha az elérhető, különben a kilenc klasszikus class beépített színét használja. A `tools/test_class_color.lua` és a `tools/test_defaults.lua` helyi stubokkal ellenőrzi a színválasztást, a hibás vagy ismeretlen class esetét és az alapértéket; élő kliensen még nem teszteltük.
+
 ## Hibajelentés
 
 Hibát az [Issues oldalon](https://github.com/zolesz05/PlaterAddon/issues) jelezhetsz. Add meg a kliens és az addon verzióját, a kiválasztott skint és szerepkört, valamint a reprodukálás lépéseit. A `/mp errors`, `/mp auras` és `/mp raid` kimenete, illetve egy képernyőkép segíthet.
