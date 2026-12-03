@@ -13,6 +13,32 @@ ns.ThreatStates=states
 function ns.ReactionState(reaction)
     return ns.Number(reaction)==4 and states.passive or states.neutral
 end
+-- The nine Classic class colors, used when the client has no readable RAID_CLASS_COLORS entry.
+local CLASS_COLORS={
+    WARRIOR={0.78,0.61,0.43},PALADIN={0.96,0.55,0.73},HUNTER={0.67,0.83,0.45},
+    ROGUE={1,0.96,0.41},PRIEST={1,1,1},SHAMAN={0,0.44,0.87},
+    MAGE={0.25,0.78,0.92},WARLOCK={0.53,0.53,0.93},DRUID={1,0.49,0.04},
+}
+ns.ClassColorFallback=CLASS_COLORS
+-- One reused {r,g,b} per class file for RAID_CLASS_COLORS reads, so live plates don't allocate on every update.
+local fromClient={}
+-- A player unit's class color as {r,g,b}, or nil (not a player, unreadable or unknown class file).
+function ns.ClassColor(unit)
+    if ns.Bool(ns.API(UnitIsPlayer,unit))~=true then return nil end
+    local _,file=ns.API(UnitClass,unit)
+    if ns.Secret(file) or type(file)~="string" or file=="" then return nil end
+    local colors=RAID_CLASS_COLORS
+    local entry=not ns.Secret(colors) and type(colors)=="table" and colors[file]
+    if type(entry)=="table" and not ns.Secret(entry) then
+        local r,g,b=ns.Number(entry.r),ns.Number(entry.g),ns.Number(entry.b)
+        if r and g and b then
+            local color=fromClient[file] or {}
+            color[1],color[2],color[3]=r,g,b;fromClient[file]=color
+            return color
+        end
+    end
+    return CLASS_COLORS[file]
+end
 -- Pure classification: receives only readable values, never makes decisions on concealed data.
 function ns.ClassifyThreat(role,d,threshold)
     if not d.inCombat or d.isPlayer then return d.tapped and states.tapped or ns.ReactionState(d.reaction) end

@@ -1,4 +1,4 @@
-Moteve Plates 0.2.15 – WoW Forever / Interface 16001
+Moteve Plates 0.2.16 – WoW Forever / Interface 16001
 
 Önálló névtábla-addon három váltható skinnel és szerepkörfüggő aggrojelzéssel.
 A három előzetes látványterv alapján készült. A Plater telepítése nem szükséges.
@@ -33,6 +33,12 @@ BEÁLLÍTÁSOK
   Kikapcsolva, vagy ha az addon ki van kapcsolva, a Blizzard saját mérete áll vissza. Harc közben a
   módosítást elhalasztja a harc végéig. Ha az addon ki van kapcsolva, a nameplateMotion beállításhoz nem nyúl,
   a Blizzard Motion Type beállítása érvényes. A kapcsoló alatti sor mutatja az állapotot.
+  Ellenséges játékosok class színben: új telepítésnél és frissítéskor bekapcsolva. A megtámadható ellenséges
+  játékos életerősávja a class színét kapja (mage kék, rogue sárga, priest fehér stb.), így világ-PvP-ben
+  ránézésre látszik a class. A mobok színezése (aggro, lefoglalt, semleges) nem változik. Kikapcsolva a
+  játékosok sávja ismét a reakció szerinti alapszínt (piros vagy sárga) kapja. A színt a játék
+  RAID_CLASS_COLORS táblájából veszi, ha az elérhető; különben a kilenc klasszikus class beépített színét.
+  Csak a megtámadható (pl. PvP-jelölt) ellenséges játékosok kapnak Moteve névtáblát.
   A skin, a szerepkör, a méret és a kapcsolók a MotevePlatesDB változóban megmaradnak.
 
 AGGRO
@@ -238,6 +244,12 @@ ELLENŐRZÉS
   visszaszámláló és a cooldown rajzolata nem takarja el. A lua tools/test_aura_layout.lua a tartalék és a natív
   ikonokon a stackszám keretét (az ikon gyermeke, egy keretszinttel a cooldown fölött), a jobb alsó horgonyt, a
   jobbra igazítást és az ikonmérethez igazodó betűméretet ellenőrzi. Élő kliensen még nem teszteltük.
+  0.2.16: új beállítás, Ellenséges játékosok class színben (alapból bekapcsolva): a megtámadható ellenséges
+  játékos életerősávja a class színét kapja. Az alapbeállítások tesztje (lua tools/test_defaults.lua) az
+  alapértéket, a mentett érték megtartását és a hibás érték cseréjét; az új lua tools/test_class_color.lua a
+  class szín kiolvasását (RAID_CLASS_COLORS és beépített tartalék), a nem játékos, hibás vagy ismeretlen class
+  esetét, valamint az ns.UpdatePlate sávszínét (játékos class színben, mob és kikapcsolt beállítás a korábbi
+  színnel) ellenőrzi. Élő kliensen még nem teszteltük.
   A tényleges WoW Forever kliensben a megjelenést és a harci állapotokat még ellenőrizni kell.
 
 BETŰTÍPUSOK

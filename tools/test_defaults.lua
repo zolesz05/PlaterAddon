@@ -3,7 +3,7 @@
 -- Core.lua and Skins.lua are loaded in TOC order against a stub CreateFrame, then MotevePlatesDB is loaded through
 -- ADDON_LOADED as in the client: a new install gets the Classic skin with DoT prediction on, saved values are kept,
 -- and invalid saved values are replaced by the defaults; the debuff icon size (auraSize) is clamped to 14–32 and floored,
--- and plate stacking (stackPlates) is on by default and only takes a boolean.
+-- plate stacking (stackPlates) is on by default and only takes a boolean, and so are class colors (classColors).
 -- Exits non-zero on any failure.
 local root=(arg and arg[0] or ""):match("^(.-)[/\\]?tools[/\\][^/\\]+$") or "."
 if root=="" then root="." end
@@ -117,11 +117,29 @@ test("stack_plates_set_option",function()
     eq(ns.SetOption("stackPlates",false),true,"SetOption accepted");eq(ns.db.stackPlates,false,"after SetOption")
     eq(ns.SetOption("stackPlates","off"),false,"non-boolean rejected");eq(ns.db.stackPlates,false,"unchanged")
 end)
+test("class_colors_fresh_install",function()
+    Load(nil);eq(ns.db.classColors,true,"classColors nil db")
+    Load({});eq(ns.db.classColors,true,"classColors empty db")
+end)
+test("class_colors_saved_kept",function()
+    Load({classColors=false});eq(ns.db.classColors,false,"saved false")
+    Load({classColors=true});eq(ns.db.classColors,true,"saved true")
+end)
+test("class_colors_invalid_replaced",function()
+    Load({classColors="igen"});eq(ns.db.classColors,true,"string classColors")
+    Load({classColors=0});eq(ns.db.classColors,true,"number classColors")
+end)
+test("class_colors_set_option",function()
+    Load(nil)
+    eq(ns.SetOption("classColors",false),true,"SetOption accepted");eq(ns.db.classColors,false,"after SetOption")
+    eq(ns.SetOption("classColors","off"),false,"non-boolean rejected");eq(ns.db.classColors,false,"unchanged")
+end)
 test("defaults_table",function()
     eq(ns.defaults.skin,"classic","ns.defaults.skin")
     eq(ns.defaults.showDotPrediction,true,"ns.defaults.showDotPrediction")
     eq(ns.defaults.auraSize,19,"ns.defaults.auraSize")
     eq(ns.defaults.stackPlates,true,"ns.defaults.stackPlates")
+    eq(ns.defaults.classColors,true,"ns.defaults.classColors")
 end)
 
 print(string.format("%d/%d passed",count-failures,count))
